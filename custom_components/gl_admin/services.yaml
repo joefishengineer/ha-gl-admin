@@ -10,7 +10,7 @@ add_reservations:
   fields:
     devices:
       required: true
-      example: '[{"mac": "24:D7:EB:C6:D0:8D", "ip": "192.168.8.151", "name": "greenhouse"}]'
+      example: '[{"mac": "AA:BB:CC:DD:EE:01", "ip": "192.0.2.10", "name": "example"}]'
       selector:
         object:
     dry_run:
@@ -22,7 +22,7 @@ remove_reservations:
   fields:
     macs:
       required: true
-      example: '["24:D7:EB:C6:D0:8D"]'
+      example: '["AA:BB:CC:DD:EE:01"]'
       selector:
         object:
     dry_run:
