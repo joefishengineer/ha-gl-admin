@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GL.iNet router sign-in",
+        "description": "Use the same address and admin password you use to open the router's admin page. Username is root.",
+        "data": {
+          "host": "Router address",
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Password was rejected.",
+      "cannot_connect": "Could not reach the router."
+    },
+    "abort": {
+      "already_configured": "This router is already set up."
+    }
+  },
+  "services": {
+    "clients": {
+      "name": "List clients",
+      "description": "Read-only. Devices the router knows, with name, IP, MAC, band and online status.",
+      "fields": {
+        "online_only": {
+          "name": "Online only",
+          "description": "Only devices connected right now."
+        }
+      }
+    },
+    "list_reservations": {
+      "name": "List address reservations",
+      "description": "Read-only. The router's DHCP address reservations."
+    },
+    "add_reservations": {
+      "name": "Add address reservations",
+      "description": "Reserve an IP for each device, one at a time, and confirm each in the table. Stops at the first problem. The router restarts DHCP and may drop Wi-Fi briefly.",
+      "fields": {
+        "devices": {
+          "name": "Devices",
+          "description": "List of objects with mac, ip, name, and optional extra fields to send."
+        },
+        "dry_run": {
+          "name": "Dry run",
+          "description": "Only show what would be sent."
+        }
+      }
+    },
+    "remove_reservations": {
+      "name": "Remove address reservations",
+      "description": "Remove reservations by MAC and confirm each is gone. Stops at the first problem.",
+      "fields": {
+        "macs": {
+          "name": "MACs",
+          "description": "List of MAC addresses."
+        },
+        "dry_run": {
+          "name": "Dry run",
+          "description": "Only show what would be sent."
+        }
+      }
+    },
+    "raw_call": {
+      "name": "Raw API call",
+      "description": "Call any router API method (module.method with params) and return the result. Can change settings.",
+      "fields": {
+        "module": {
+          "name": "Module",
+          "description": "e.g. system, wifi, lan, clients."
+        },
+        "method": {
+          "name": "Method",
+          "description": "e.g. get_status."
+        },
+        "params": {
+          "name": "Params",
+          "description": "Object sent as the method's arguments."
+        }
+      }
+    },
+    "ui_source": {
+      "name": "Read web UI script",
+      "description": "Read-only. Reads one of the router's web-page scripts and lists the API calls it makes, to learn method names and payloads.",
+      "fields": {
+        "path": {
+          "name": "Path",
+          "description": "/ (to find script names), or starts with /views/ or /js/."
+        },
+        "find": {
+          "name": "Find",
+          "description": "Text to show in context."
+        },
+        "context": {
+          "name": "Context",
+          "description": "Characters shown around each match."
+        }
+      }
+    }
+  }
+}

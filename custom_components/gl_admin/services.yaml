@@ -1,0 +1,68 @@
+clients:
+  fields:
+    online_only:
+      required: false
+      default: false
+      selector:
+        boolean:
+list_reservations:
+add_reservations:
+  fields:
+    devices:
+      required: true
+      example: '[{"mac": "24:D7:EB:C6:D0:8D", "ip": "192.168.8.151", "name": "greenhouse"}]'
+      selector:
+        object:
+    dry_run:
+      required: false
+      default: false
+      selector:
+        boolean:
+remove_reservations:
+  fields:
+    macs:
+      required: true
+      example: '["24:D7:EB:C6:D0:8D"]'
+      selector:
+        object:
+    dry_run:
+      required: false
+      default: false
+      selector:
+        boolean:
+raw_call:
+  fields:
+    module:
+      required: true
+      example: system
+      selector:
+        text:
+    method:
+      required: true
+      example: get_status
+      selector:
+        text:
+    params:
+      required: false
+      example: '{}'
+      selector:
+        object:
+ui_source:
+  fields:
+    path:
+      required: true
+      example: /views/gl-sdk4-ui-clients.common.js
+      selector:
+        text:
+    find:
+      required: false
+      example: add_static_bind
+      selector:
+        text:
+    context:
+      required: false
+      default: 400
+      selector:
+        number:
+          min: 0
+          max: 4000
