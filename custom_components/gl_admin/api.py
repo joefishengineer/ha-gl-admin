@@ -177,6 +177,61 @@ class GlAdmin:
                 break
         return results
 
+    # ---- settings backup (read-only: LuCI's "Generate archive") ----
+    async def _fetch_backup(self, base: str, sid: str) -> bytes | None:
+        async with self._session.post(
+            f"{base}/cgi-bin/cgi-backup",
+            data={"sessionid": sid},
+            timeout=aiohttp.ClientTimeout(total=60),
+        ) as resp:
+            data = await resp.read()
+        # A real archive is gzip (starts 1f 8b); anything else is an error page.
+        return data if resp.status == 200 and data[:2] == b"\x1f\x8b" else None
+
+    async def _ubus_login(self, base: str) -> str | None:
+        body = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "call",
+            "params": [
+                "00000000000000000000000000000000",
+                "session",
+                "login",
+                {"username": self._username, "password": self._password},
+            ],
+        }
+        async with self._session.post(
+            f"{base}/ubus", json=body, timeout=aiohttp.ClientTimeout(total=15)
+        ) as resp:
+            data = await resp.json(content_type=None)
+        res = data.get("result") if isinstance(data, dict) else None
+        if isinstance(res, list) and len(res) > 1 and isinstance(res[1], dict):
+            return res[1].get("ubus_rpc_session")
+        return None
+
+    async def async_backup_config(self) -> dict:
+        """Download the router's settings archive. Never restores or changes anything."""
+        if self._sid is None:
+            await self.async_call("clients", "get_list", {})
+        host = self._base.split("://", 1)[1].split("/", 1)[0].split(":", 1)[0]
+        tried: list[str] = []
+        for base in (self._base, f"http://{host}:8080"):
+            for how in ("gl_session", "ubus_login"):
+                label = f"{base} {how}"
+                try:
+                    sid = self._sid if how == "gl_session" else await self._ubus_login(base)
+                    if not sid:
+                        tried.append(f"{label}: no session")
+                        continue
+                    data = await self._fetch_backup(base, sid)
+                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
+                    tried.append(f"{label}: {type(err).__name__}")
+                    continue
+                if data:
+                    return {"data": data, "source": label, "tried": tried}
+                tried.append(f"{label}: not an archive")
+        return {"tried": tried}
+
     # ---- the web UI's own scripts (read-only), to learn method names and payloads ----
     async def async_ui_source(self, path: str, find: str | None, context: int) -> dict:
         if not (path == "/" or path.startswith(UI_PREFIXES)) or ".." in path:

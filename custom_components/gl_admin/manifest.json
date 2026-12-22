@@ -1,11 +1,15 @@
 {
   "domain": "gl_admin",
   "name": "GL Admin",
-  "codeowners": ["@joefishengineer"],
+  "codeowners": [
+    "@joefishengineer"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/joefishengineer/ha-gl-admin",
   "integration_type": "service",
   "iot_class": "local_polling",
-  "requirements": ["passlib>=1.7.4"],
-  "version": "0.1.0"
+  "requirements": [
+    "passlib>=1.7.4"
+  ],
+  "version": "0.1.1"
 }

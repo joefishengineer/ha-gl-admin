@@ -10,6 +10,7 @@ Home Assistant services for a GL.iNet router on 4.x firmware (built for the GL-M
 | `add_reservations` | Reserve IPs one at a time, confirm each in the table | Yes (restarts DHCP, Wi-Fi may blip) |
 | `remove_reservations` | Remove reservations by MAC, confirm each | Yes |
 | `raw_call` | Any `module.method` with params | Depends on method |
+| `backup_config` | Save the settings archive (LuCI "Generate archive") to `/config/gl_backups/` | No |
 | `ui_source` | Read a web-UI script and list the API calls it makes | No |
 
 `add_reservations` sends `lan.add_static_bind {mac, ip, name}` plus any `extra` fields. That payload is not yet verified on the router; use `dry_run`, or `ui_source` with `find: add_static_bind` on `/views/gl-sdk4-ui-clients.common.js`, to confirm it first.

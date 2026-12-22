@@ -97,6 +97,10 @@
           "description": "Characters shown around each match."
         }
       }
+    },
+    "backup_config": {
+      "name": "Back up router settings",
+      "description": "Read-only. Downloads the router's settings archive (same as LuCI Backup > Generate archive) and saves it in /config/gl_backups/. Never restores or changes anything."
     }
   }
 }
